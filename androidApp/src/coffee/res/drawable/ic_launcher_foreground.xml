@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder launcher/splash icon: the brand logo from brand/coffee, centred in the safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="24" android:translateY="24" android:scaleX="0.625" android:scaleY="0.625">
+        <path android:fillColor="#3B2418" android:pathData="M0,48a48,48 0,1 0,96 0a48,48 0,1 0,-96 0z" />
+        <path android:strokeColor="#C8823A" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M39,20q5,5 0,10M51,20q5,5 0,10" />
+        <path android:fillColor="#F6EBDD" android:pathData="M26,38h36v14a18,18 0,0 1,-18 18a18,18 0,0 1,-18 -18z" />
+        <path android:strokeColor="#F6EBDD" android:strokeWidth="4" android:pathData="M61,42h4a7,7 0,0 1,0 14h-5" />
+        <path android:strokeColor="#F6EBDD" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M22,76h44" />
+    </group>
+</vector>

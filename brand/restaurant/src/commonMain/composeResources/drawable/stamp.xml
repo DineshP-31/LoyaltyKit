@@ -1,0 +1,5 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <!-- Olive leaf -->
+    <path android:fillColor="#6B7A3A" android:pathData="M12,2C18,6 20,13 12,22C4,13 6,6 12,2Z" />
+</vector>

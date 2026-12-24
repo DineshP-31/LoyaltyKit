@@ -1,0 +1,9 @@
+<resources>
+    <string name="barber_welcome">Welcome back</string>
+    <string name="barber_visits_label">Visits this round</string>
+    <string name="barber_next_free">Next cut free</string>
+    <string name="barber_to_go">%1$d to go</string>
+    <string name="barber_show_qr">Show my QR code</string>
+    <string name="barber_error">Couldn't load your card</string>
+    <string name="barber_retry">Retry</string>
+</resources>

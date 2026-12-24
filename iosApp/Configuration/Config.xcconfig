@@ -1,0 +1,5 @@
+// Shared by every brand target. Set your Apple Developer Team ID here (or per brand in Brands/*.xcconfig).
+TEAM_ID =
+
+CURRENT_PROJECT_VERSION = 1
+MARKETING_VERSION = 1.0

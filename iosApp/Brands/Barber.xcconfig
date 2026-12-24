@@ -1,0 +1,13 @@
+// Sharp Cuts (barber). Shared values (version, Team ID) come from Configuration/Config.xcconfig.
+#include "../Configuration/Config.xcconfig"
+
+KMP_MODULE = :brand:barber
+PRODUCT_BUNDLE_IDENTIFIER = com.sharpcuts.loyalty
+PRODUCT_NAME = Barber
+INFOPLIST_KEY_CFBundleDisplayName = Sharp Cuts
+INFOPLIST_FILE = Brands/Barber/Info.plist
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+FRAMEWORK_SEARCH_PATHS = $(inherited) $(SRCROOT)/../brand/barber/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
+OTHER_LDFLAGS = $(inherited) -framework BrandKit
+ENABLE_USER_SCRIPT_SANDBOXING = NO
+DEVELOPMENT_TEAM = $(TEAM_ID)

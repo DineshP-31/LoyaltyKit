@@ -1,0 +1,95 @@
+# XcodeGen spec. Generates LoyaltyKit.xcodeproj; don't edit the .xcodeproj by hand.
+#   brew install xcodegen
+#   cd iosApp && xcodegen
+name: LoyaltyKit
+
+options:
+  deploymentTarget:
+    iOS: "18.2"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+    INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+    INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait"
+    INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+    CODE_SIGN_STYLE: Automatic
+    # Kotlin only builds iosArm64 + iosSimulatorArm64 (Apple silicon), so skip Intel simulator slices.
+    "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+
+# Everything the three apps have in common. Each target only adds its xcconfig and its Brands/<Brand> folder.
+targetTemplates:
+  BrandApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    preBuildScripts:
+      - name: Compile Kotlin Framework
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "YES" = "$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED" ]; then
+            echo "Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \"YES\""
+            exit 0
+          fi
+          cd "$SRCROOT/.."
+          ./gradlew $KMP_MODULE:embedAndSignAppleFrameworkForXcode
+
+targets:
+  Coffee:
+    templates: [BrandApp]
+    configFiles:
+      Debug: Brands/Coffee.xcconfig
+      Release: Brands/Coffee.xcconfig
+    sources:
+      - path: Brands/Coffee
+        excludes: ["Info.plist"]
+
+  Restaurant:
+    templates: [BrandApp]
+    configFiles:
+      Debug: Brands/Restaurant.xcconfig
+      Release: Brands/Restaurant.xcconfig
+    sources:
+      - path: Brands/Restaurant
+        excludes: ["Info.plist"]
+
+  Barber:
+    templates: [BrandApp]
+    configFiles:
+      Debug: Brands/Barber.xcconfig
+      Release: Brands/Barber.xcconfig
+    sources:
+      - path: Brands/Barber
+        excludes: ["Info.plist"]
+
+schemes:
+  Coffee:
+    build:
+      targets:
+        Coffee: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+  Restaurant:
+    build:
+      targets:
+        Restaurant: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+  Barber:
+    build:
+      targets:
+        Barber: all
+    run:
+      config: Debug
+    archive:
+      config: Release

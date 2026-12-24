@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches the brand's dark LoyaltyColors.background so the hand-off to Compose is seamless. -->
+    <color name="brand_background">#111111</color>
+</resources>
